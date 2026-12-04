@@ -350,13 +350,35 @@ Common -->|hasRisk| RiskOfFullySpecifiedModel
 
 
 ## Takeaway points:
-A whole lot of links between risks and mitigation are missed (see pink boxes within some green boxes)
-model going to ControlledAcessServer -> fine
-Safety case is that preprocessing transforms records so they would be ok to release ==> set if possible evidence that could be collected
-Otherwise:
+- For clarity, a lot of links between risks and mitigation are missed (see pink boxes within some green boxes)
 
-- instance based models (CatA) ==>Likelihood of attack via explicitly stored data is 100%  => NO
-- Generative AI (CatB) ==> Risk of 'Extraction' (Regurgitation) ==>no consensus on reliable measure or defence ==> NO
-- independent predictions for each record (catC) :  one edge case for simplistic regression otherweise range of risks and defences
+1. Safety Case based on _Release to model access server_
+  -  subsumes a set of questions about who is responsible for ongoing performance monitoring and recall,
+  - safety case is essentially that cyber-security controls mean that privacy attacks cannot be mounted
 
-### This does not distinguish between record level and identity level risk (e.g. person has multiple records for different hospital visits )
+2. Safety Case based on _Risks Having Low impact_
+ - essentially argument is that  preprocessing transforms records so they would be ok to release 
+ - there are various conditions on the validity of potential sets of evidence that could be collected
+
+3. It is to distinguish between identity level and record level risks, forexample:
+  - a person has multiple records for different hospital visits
+  - the PII may be an artefact within a record (phrase within text, unique tattoo, or  set of pins in rebuilt leg ...)
+
+
+4. Instance based models are only ok if you make the 'low impact' case
+  - **This guidance wil not change in the foreseeable future**
+
+5. Generative AI poses a lot of risks which make it hard to make a safety case for release beyond the TREs control
+   - foundation models,  or ones with e.g. LoRA adapters for fine-tuning, can be repurposed which might:
+      - expose the data
+      - break the basis of consent / project approval -- **and the ICO guidelines**. 
+   - Typically too expensive to train muiltiple reference models for risk assessment 
+      - so strongest attacks cannot be run
+      - there is no consensus on defences, or best ways to estimate risk likelihood
+   - There is [precedence from the US NIH](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-081.html) the Generative AI models trained on human genomic data should not be released
+   - **This guidance here may change in the  future**
+
+
+5. Differential Privacy is not a 'catch-all' solution
+  - work needed on how to explain to public
+  - how to identify when it is appropriate
